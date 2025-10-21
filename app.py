@@ -140,6 +140,13 @@ def book(show_id):
         
         cur.execute("SELECT price FROM show WHERE show_id = %s", (show_id,))
         show = cur.fetchone()
+        
+        if not show:
+            flash('Show not found!', 'danger')
+            cur.close()
+            conn.close()
+            return redirect(url_for('home'))
+        
         total_amount = show['price'] * seats
         
         cur.execute(
