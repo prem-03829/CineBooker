@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Book Tickets - CineBook{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0"><i class="fas fa-ticket-alt"></i> Book Tickets</h3>
+            </div>
+            <div class="card-body">
+                <div class="booking-details mb-4">
+                    <h4>{{ show.title }}</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Genre:</strong> <span class="badge bg-info">{{ show.genre }}</span></p>
+                            <p><strong>Duration:</strong> {{ show.duration }} minutes</p>
+                            <p><strong>Theatre:</strong> {{ show.theatre_name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Location:</strong> {{ show.location }}</p>
+                            <p><strong>Show Time:</strong> {{ show.show_time.strftime('%b %d, %Y - %I:%M %p') }}</p>
+                            <p><strong>Price per Seat:</strong> ₹{{ show.price }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <form method="POST" action="{{ url_for('book', show_id=show.show_id) }}" id="bookingForm">
+                    <div class="mb-3">
+                        <label for="seats" class="form-label">Number of Seats</label>
+                        <input type="number" class="form-control" id="seats" name="seats" 
+                               min="1" max="10" value="1" required>
+                        <div class="form-text">Maximum 10 seats per booking</div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>Total Amount:</strong> 
+                        <span id="totalAmount" class="fs-4">₹{{ show.price }}</span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-check-circle"></i> Confirm Booking
+                        </button>
+                        <a href="{{ url_for('shows', movie_id=show.movie_id) }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Shows
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const pricePerSeat = {{ show.price }};
+    const seatsInput = document.getElementById('seats');
+    const totalAmountSpan = document.getElementById('totalAmount');
+
+    seatsInput.addEventListener('input', function() {
+        const seats = parseInt(this.value) || 1;
+        const total = seats * pricePerSeat;
+        totalAmountSpan.textContent = '₹' + total;
+    });
+</script>
+{% endblock %}

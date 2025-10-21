@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}CineBook - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center py-5 mb-5">
+    <h1 class="display-4 fw-bold">Welcome to CineBook</h1>
+    <p class="lead">Your Ultimate Movie Ticket Booking Experience</p>
+    <a href="{{ url_for('movies') }}" class="btn btn-primary btn-lg mt-3">
+        <i class="fas fa-ticket-alt"></i> Book Tickets Now
+    </a>
+</div>
+
+<div class="featured-section">
+    <h2 class="mb-4">
+        <i class="fas fa-star text-warning"></i> Featured Movies
+    </h2>
+    
+    {% if movies %}
+    <div class="row">
+        {% for movie in movies %}
+        <div class="col-md-4 mb-4">
+            <div class="card movie-card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ movie.title }}</h5>
+                    <p class="card-text">
+                        <span class="badge bg-info">{{ movie.genre }}</span>
+                        <span class="badge bg-secondary">{{ movie.duration }} min</span>
+                    </p>
+                    <p class="text-muted mb-2">
+                        <i class="far fa-calendar"></i> Release: {{ movie.release_date.strftime('%B %d, %Y') }}
+                    </p>
+                    {% if movie.booking_count %}
+                    <p class="text-success">
+                        <i class="fas fa-fire"></i> {{ movie.booking_count }} bookings
+                    </p>
+                    {% endif %}
+                    <a href="{{ url_for('shows', movie_id=movie.movie_id) }}" class="btn btn-primary">
+                        View Shows
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> No featured movies available at the moment.
+    </div>
+    {% endif %}
+</div>
+
+<div class="info-section mt-5 py-5 bg-light rounded">
+    <div class="row text-center">
+        <div class="col-md-4 mb-3">
+            <i class="fas fa-ticket-alt fa-3x text-primary mb-3"></i>
+            <h4>Easy Booking</h4>
+            <p>Book your tickets in just a few clicks</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <i class="fas fa-couch fa-3x text-primary mb-3"></i>
+            <h4>Best Seats</h4>
+            <p>Choose from multiple theatres and shows</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+            <h4>Instant Confirmation</h4>
+            <p>Get immediate booking confirmation</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

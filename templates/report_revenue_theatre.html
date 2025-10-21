@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Revenue per Theatre - CineBook{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-dollar-sign"></i> Revenue per Theatre</h2>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        {% if theatres %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Rank</th>
+                        <th>Theatre Name</th>
+                        <th>Location</th>
+                        <th>Total Bookings</th>
+                        <th>Total Seats Sold</th>
+                        <th>Total Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for theatre in theatres %}
+                    <tr>
+                        <td>
+                            {% if loop.index == 1 and theatre.total_revenue %}
+                                <i class="fas fa-trophy text-warning"></i>
+                            {% else %}
+                                {{ loop.index }}
+                            {% endif %}
+                        </td>
+                        <td><strong>{{ theatre.name }}</strong></td>
+                        <td><i class="fas fa-map-marker-alt"></i> {{ theatre.location }}</td>
+                        <td>{{ theatre.total_bookings or 0 }}</td>
+                        <td>{{ theatre.total_seats_sold or 0 }}</td>
+                        <td>
+                            <strong class="text-success">₹{{ theatre.total_revenue or 0 }}</strong>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> No theatre data available.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="mt-4">
+    <div class="card bg-light">
+        <div class="card-body">
+            <h5><i class="fas fa-info-circle"></i> Report Description</h5>
+            <p>This report shows revenue analysis for each theatre, including total bookings, seats sold, and revenue generated.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

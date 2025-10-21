@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - CineBook{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-chart-bar"></i> Reports & Analytics</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-primary">
+                            <div class="card-body text-center">
+                                <i class="fas fa-film fa-3x text-primary mb-3"></i>
+                                <h5>Movies with Max Bookings</h5>
+                                <p class="text-muted">View movies ranked by booking count</p>
+                                <a href="{{ url_for('report_max_bookings') }}" class="btn btn-primary">
+                                    View Report
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-success">
+                            <div class="card-body text-center">
+                                <i class="fas fa-dollar-sign fa-3x text-success mb-3"></i>
+                                <h5>Revenue per Theatre</h5>
+                                <p class="text-muted">Analyze theatre-wise revenue</p>
+                                <a href="{{ url_for('report_revenue_theatre') }}" class="btn btn-success">
+                                    View Report
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-info">
+                            <div class="card-body text-center">
+                                <i class="fas fa-clock fa-3x text-info mb-3"></i>
+                                <h5>Upcoming Shows</h5>
+                                <p class="text-muted">View upcoming shows by movie</p>
+                                <a href="{{ url_for('report_upcoming_shows') }}" class="btn btn-info">
+                                    View Report
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-secondary text-white">
+                <h4 class="mb-0"><i class="fas fa-info-circle"></i> System Information</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Database:</strong> PostgreSQL</p>
+                <p><strong>System:</strong> CineBook Movie Ticket Booking System</p>
+                <p><strong>Admin Access:</strong> Logged in as {{ session.user_name }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

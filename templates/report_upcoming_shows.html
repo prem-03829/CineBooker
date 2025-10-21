@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Upcoming Shows - CineBook{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-clock"></i> Upcoming Shows by Movie</h2>
+    <a href="{{ url_for('admin') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0">Select Movie</h5>
+    </div>
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('report_upcoming_shows') }}">
+            <div class="row align-items-end">
+                <div class="col-md-8">
+                    <label for="movie_id" class="form-label">Choose a Movie</label>
+                    <select class="form-select" id="movie_id" name="movie_id" required>
+                        <option value="">-- Select Movie --</option>
+                        {% for movie in movies %}
+                        <option value="{{ movie.movie_id }}" 
+                                {% if selected_movie and selected_movie.movie_id == movie.movie_id %}selected{% endif %}>
+                            {{ movie.title }} ({{ movie.genre }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search"></i> View Shows
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if selected_movie %}
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">{{ selected_movie.title }}</h4>
+        <small>{{ selected_movie.genre }} | {{ selected_movie.duration }} minutes</small>
+    </div>
+    <div class="card-body">
+        {% if shows %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Show ID</th>
+                        <th>Theatre</th>
+                        <th>Location</th>
+                        <th>Show Time</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for show in shows %}
+                    <tr>
+                        <td>{{ show.show_id }}</td>
+                        <td><strong>{{ show.theatre_name }}</strong></td>
+                        <td><i class="fas fa-map-marker-alt"></i> {{ show.location }}</td>
+                        <td>{{ show.show_time.strftime('%b %d, %Y - %I:%M %p') }}</td>
+                        <td><strong>₹{{ show.price }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="alert alert-success mt-3">
+            <strong>Total Upcoming Shows:</strong> {{ shows|length }}
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i> No upcoming shows available for this movie.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <div class="card bg-light">
+        <div class="card-body">
+            <h5><i class="fas fa-info-circle"></i> Report Description</h5>
+            <p>This report displays all upcoming shows for a selected movie, including theatre details, show times, and pricing.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
