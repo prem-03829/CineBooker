@@ -39,15 +39,24 @@ Preferred communication style: Simple, everyday language.
 **Rationale**: Normalized schema prevents data redundancy while maintaining referential integrity through foreign key constraints.
 
 ### Frontend Architecture
-**Problem**: Responsive, user-friendly interface
-**Solution**: Bootstrap 5 with Font Awesome icons
+**Problem**: Responsive, user-friendly interface with theme customization
+**Solution**: Bootstrap 5 with Font Awesome icons and Dark/Light Mode Toggle
 **Components**:
 - Base template with navigation and session management
 - Template inheritance for consistent layout
 - Mobile-responsive grid system
 - JavaScript for form validation and UX enhancements
+- Dark/Light mode toggle with localStorage persistence
 
-**Rationale**: Bootstrap provides production-ready components and responsive design without custom CSS development. Font Awesome adds visual clarity.
+**Dark Mode Implementation**:
+- CSS custom properties (CSS variables) for dynamic theming
+- Toggle button in navbar to switch between light and dark themes
+- User preference stored in localStorage for persistence across sessions
+- Smooth color transitions between themes
+- High contrast ratios in both modes for accessibility
+- Applies globally to all pages via base template inheritance
+
+**Rationale**: Bootstrap provides production-ready components and responsive design without custom CSS development. Font Awesome adds visual clarity. The dark mode feature enhances user experience by allowing theme customization based on personal preference, with automatic persistence.
 
 ### User Role Management
 **Problem**: Differentiate between regular users and administrators

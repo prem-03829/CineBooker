@@ -9,6 +9,7 @@ A comprehensive movie ticket booking system built with Flask, PostgreSQL, and Bo
 - **Browse Movies**: View all available movies with details
 - **Show Listings**: See all available shows for a selected movie
 - **Ticket Booking**: Book tickets for any show with seat selection
+- **Dark/Light Mode Toggle**: Switch between dark and light themes with persistent preference
 - **Responsive Design**: Mobile-friendly interface using Bootstrap 5
 
 ### Admin Features
