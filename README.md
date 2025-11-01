@@ -34,7 +34,7 @@ A comprehensive movie ticket booking system built with Flask, PostgreSQL, and Bo
 
 1. **MOVIE**
    - movie_id (Primary Key)
-   - title
+   - titlea
    - genre
    - duration
    - release_date
